@@ -62,7 +62,7 @@ jobs:
 
       - name: Set up PHP SDK # also set up PATH
         id: get-sdk
-        uses: ranvis/setup-php-sdk/php@mod2 # modified php/setup-php-sdk, which is deprecated
+        uses: ranvis/setup-php-sdk/php@mod2
         with:
           version: ${{ matrix.php_ver }}
           ts: ${{ matrix.ts }}
@@ -79,9 +79,10 @@ jobs:
           key: ${{ env.PHPSDK_CACHE_KEY }}
 
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           path: repo
+          persist-credentials: false
 
       - name: Build
         shell: cmd
@@ -89,6 +90,7 @@ jobs:
           set "PHP_DIR=${{ steps.get-sdk.outputs.prefix }}"
           echo PHP_DIR=%PHP_DIR%>> %GITHUB_ENV%
           set "VC_TOOLSET=${{ steps.get-sdk.outputs.toolset }}"
+          echo VC_TOOLSET=%VC_TOOLSET%>> %GITHUB_ENV%
           cd repo
           call .github\scripts\setup-env.bat
           call .github\scripts\build.bat
@@ -102,7 +104,7 @@ jobs:
           call .github\scripts\archive.bat
 
       - name: Upload preview
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT_NAME }}-preview
           path: |
@@ -114,7 +116,7 @@ jobs:
 
       - name: Release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844  # ~2022-11-21
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # 3.0.4 ~2026-11-05
         with:
           #draft: true
           #prerelease: true
