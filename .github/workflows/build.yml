@@ -118,7 +118,7 @@ jobs:
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # 3.0.4 ~2026-11-05
         with:
-          #draft: true
+          draft: true
           #prerelease: true
           files: ${{ steps.archive.outputs.arc_name }}
 
@@ -144,10 +144,17 @@ jobs:
           outcome: "${{ steps.test.outcome }}"
           test-log: test_output.log
 
-  summary:
+  publish:
     needs: build-ext
     runs-on: ubuntu-latest
     if: always()
     steps:
+      - name: Publish release
+        if: github.ref_type == 'tag' && needs.build-ext.result == 'success'
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # 3.0.4 ~2026-11-05
+        with:
+          draft: false
+
       - name: Summarize
+        if: always()
         uses: ranvis/gh-actions-php/summarize-results@v1
