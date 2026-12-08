@@ -1,14 +1,18 @@
 # Changelog
 
-[Unreleased]: https://github.com/ranvis/php-ext-cbor/compare/v0.4.11...HEAD
+[Unreleased]: https://github.com/ranvis/php-ext-cbor/compare/v0.4.12...HEAD
 ## [Unreleased]
 ### Added
-- Support PHP 8.6.
 ### Changed
 ### Removed
 ### Fixed
 ### Security
 ### Deprecated
+
+[0.4.12]: https://github.com/ranvis/php-ext-cbor/compare/v0.4.11...v0.4.12
+## [0.4.12] - 2026-12-08
+### Added
+- Support PHP 8.6.
 
 [0.4.11]: https://github.com/ranvis/php-ext-cbor/compare/v0.4.10...v0.4.11
 ## [0.4.11] - 2026-02-20
